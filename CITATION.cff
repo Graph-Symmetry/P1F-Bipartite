@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Perfect 1-factorisations of K(13,13) with more than two automorphisms"
+message: "If you use the list of classes, please cite this repository."
+type: dataset
+authors:
+  - family-names: Tertitski
+    given-names: Leonid M.
+    orcid: "https://orcid.org/0009-0002-7556-9552"
+repository-code: "https://github.com/Graph-Symmetry/P1F-Bipartite"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - perfect 1-factorisation
+  - complete bipartite graph
+  - Latin square
+  - automorphism group
+  - exhaustive classification

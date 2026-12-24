@@ -1,0 +1,56 @@
+# Perfect 1-factorisations of the complete bipartite graph K(13,13)
+
+A 1-factorisation of K(n,n) is **perfect** when the union of any two of its factors is one cycle of length 2n. This
+repository holds the complete list, up to isomorphism, of the perfect 1-factorisations of K(13,13) with more than two
+automorphisms: **25,681 classes**. It also holds the programs, the proof that the list is complete, and an estimate for
+the classes with exactly two automorphisms.
+
+| \|Aut\| | 3 | 4 | 6 | 12 | 24 | 26 | 39 | 52 | 78 | 156 | 4056 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| classes | 20,250 | 5,229 | 156 | 28 | 9 | 1 | 2 | 3 | 1 | 1 | 1 |
+
+**|Aut| = 2:** about 17 million classes (standard error 5 million), estimated by sampling. This counts the classes whose
+symmetry keeps the two sides of the graph. 34 examples are included.
+
+## Contents
+
+- `classes/` — the lists.
+  - `K13_13_P1F_aut_gt2.txt`: all 25,681 classes with |Aut| > 2.
+  - `K13_13_P1F_aut2_examples.txt`: 34 examples with |Aut| = 2.
+  - `K11_11_P1F_aut_gt1.txt`: the 2,657 classes of K(11,11) with |Aut| > 1, used to test the programs. They are from our
+    full enumeration of K(11,11), which has 687,121 classes, the number published by J. Allsop and I. M. Wanless
+    (Australas. J. Combin. 95 (2026), 114-130).
+- `METHOD.md` — the method, and the proof that the five searches together give every class with |Aut| > 2.
+- `src/` — `p1f_bip.cpp` (the search) and `cyclic_p1f.cpp` (order 13). C++17, MSVC. Build with `build.bat`.
+- `runs/` — one `.bat` file per case; see `runs/README.md`.
+- `analysis/verify.bat` — checks the lists with a separate Python program that shares nothing with the search.
+
+## File format
+
+Each class has a header, then one line per factor: a list of edges `u v u v ...` on the 2n vertices. The two sides are
+the even and the odd vertices.
+
+```
+#1 |Aut| = 4056 (side-inv 169, swap-inv 26, source 1+2+4+5)
+```
+
+- `side-inv`, `swap-inv`: the number of automorphisms of order 2 that keep and that exchange the two sides.
+- `source`: the searches that found the class (K(13,13), |Aut| > 2 only): 1 = `order3`, 2 = `order4`, 3 = `four`,
+  4 = `swap`, 5 = `cyclic`.
+
+## How the list was checked
+
+- Order 3: 164 of the 1,104 parts were also run with an older version of the program, without the two symmetries that
+  save time. All 9,561 classes it found are in the final result.
+- Order 4 (`order4` and `four`) was searched with two independent programs: the same 1,365 classes.
+- K(11,11), order 2: the program finds exactly the 2,543 known classes. The estimate gives the known number as well.
+- `analysis/verify.bat` checks every class in the lists.
+
+## Help
+
+Read `runs/README.md` for the searches. For a question or a problem, open an issue:
+https://github.com/Graph-Symmetry/P1F-Bipartite/issues. Please give the `.bat` file you started and the text it printed.
+
+## Licence
+
+Source code: MIT. The lists in `classes/`: CC0 1.0. See `LICENSE`. To cite, see `CITATION.cff`.
