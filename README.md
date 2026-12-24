@@ -12,6 +12,9 @@ the classes with exactly two automorphisms.
 **|Aut| = 2:** about 17 million classes (standard error 5 million), estimated by sampling. This counts the classes whose
 symmetry keeps the two sides of the graph. 34 examples are included.
 
+The K(13,13) lists and 8 atomic Latin squares of order 13 are also on Zenodo:
+https://doi.org/10.5281/zenodo.25612835
+
 ## Contents
 
 - `classes/` — the lists.
