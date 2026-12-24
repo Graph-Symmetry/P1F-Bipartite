@@ -24,17 +24,19 @@ Elements that commute keep each other's fixed points, so they are the same for t
 
 ## The cases
 
+The names `subset1` to `subset5` are the folders in `runs/K13-13/result`.
+
 Let G be the automorphism group, |G| > 2. Elements of odd order keep the sides.
 
-1. **3 divides |G|:** case `order3`.
-2. **13 divides |G|:** case `cyclic`. An element of order 13 moves the vertices of at least one side in one cycle. If it
+1. **3 divides |G|:** `subset1`.
+2. **13 divides |G|:** `subset5`. An element of order 13 moves the vertices of at least one side in one cycle. If it
    fixes the other side, the factorisation is the one of the cyclic Latin square of order 13. Otherwise both sides are
    moved in one cycle; the factors are all fixed (the cyclic square again) or moved in one cycle (a diagonally cyclic
    Latin square). The program makes all diagonally cyclic squares, and the cyclic square is one of them.
 3. **Otherwise |G| is a power of 2, at least 4** (Lemma 2). Take a subgroup K of order 4.
-   - K keeps the sides: cases `order4` (cyclic) and `four` (four-group).
+   - K keeps the sides: `subset2` (cyclic) and `subset3` (four-group).
    - K does not: half of K keeps the sides, so K contains an involution t that keeps them and an element s that
-     exchanges them, with st = ts and s² = 1 or t. This is case `swap`.
+     exchanges them, with st = ts and s² = 1 or t. This is `subset4`.
 
 Every G with |G| > 2 is in one of these cases, so the five searches together give the complete list.
 

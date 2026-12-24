@@ -22,7 +22,8 @@ symmetry keeps the two sides of the graph. 34 examples are included.
     (Australas. J. Combin. 95 (2026), 114-130).
 - `METHOD.md` — the method, and the proof that the five searches together give every class with |Aut| > 2.
 - `src/` — `p1f_bip.cpp` (the search) and `cyclic_p1f.cpp` (order 13). C++17, MSVC. Build with `build.bat`.
-- `runs/` — one `.bat` file per case; see `runs/README.md`.
+- `runs/` — one `.bat` file per search; see `runs/README.md`. The classes found by each search are in
+  `runs/K13-13/result` and `runs/K11-11/result`.
 - `analysis/verify.bat` — checks the lists with a separate Python program that shares nothing with the search.
 
 ## File format
@@ -35,14 +36,14 @@ the even and the odd vertices.
 ```
 
 - `side-inv`, `swap-inv`: the number of automorphisms of order 2 that keep and that exchange the two sides.
-- `source`: the searches that found the class (K(13,13), |Aut| > 2 only): 1 = `order3`, 2 = `order4`, 3 = `four`,
-  4 = `swap`, 5 = `cyclic`.
+- `source`: the searches that found the class (K(13,13), |Aut| > 2 only): 1 = `subset1` to
+  5 = `subset5`, described in `runs/K13-13/result/README.md`.
 
 ## How the list was checked
 
 - Order 3: 164 of the 1,104 parts were also run with an older version of the program, without the two symmetries that
   save time. All 9,561 classes it found are in the final result.
-- Order 4 (`order4` and `four`) was searched with two independent programs: the same 1,365 classes.
+- Order 4 (`subset2` and `subset3`) was searched with two independent programs: the same 1,365 classes.
 - K(11,11), order 2: the program finds exactly the 2,543 known classes. The estimate gives the known number as well.
 - `analysis/verify.bat` checks every class in the lists.
 

@@ -1,10 +1,11 @@
 """Runs one case of the search, checks the result against the lists in ../classes. Started by the .bat files.
 
-  python run.py <case> <n>              case = order2, order3, order4, four, swap or cyclic
+  python run.py subset<k> <n>           search number k for K(n,n); see SUBSETS below and K<n>-<n>/result/README.md
   python run.py estimate <n> <minutes>  sampling estimate of the number of classes with |Aut| = 2
 
 THR = number of threads (default 6, at most 8). The processes run at low priority. Stop with Ctrl+C; when started
-again, a run continues: finished parts are never repeated. The files go to the subfolder work_K<n>_<case>.
+again, a run continues: finished parts are never repeated. The classes go to result/subset<k>/classes.txt, the working files to
+result/subset<k>/parts.
 """
 import glob, math, os, re, subprocess, sys, time
 
@@ -14,6 +15,7 @@ EXE, CYC = os.path.join(SRC, 'p1f_bip.exe'), os.path.join(SRC, 'cyclic_p1f.exe')
 THR = max(1, min(8, int(os.environ.get('THR', '6'))))
 LOW = 0x4000 if os.name == 'nt' else 0                     # BELOW_NORMAL_PRIORITY_CLASS
 CASES = {'order2': {'P1F_K': '2'}, 'order3': {'P1F_K': '3'}, 'order4': {'P1F_K': '4'}, 'four': {'P1F_V4': '1'}}
+SUBSETS = {11: ['order2', 'swap', 'cyclic'], 13: ['order3', 'order4', 'four', 'swap', 'cyclic']}
 LISTS = {11: 'K11_11_P1F_aut_gt1.txt', 13: 'K13_13_P1F_aut_gt2.txt'}
 # (case, n): number of parts, number of classes
 KNOWN = {('order2', 11): (96, 2543), ('swap', 11): (1, 4), ('cyclic', 11): (1, 5),
@@ -49,11 +51,11 @@ def merge(n, out, files):
     return int(re.search(r'merged: (\d+) classes', t.stdout).group(1))
 
 
-def case(name, n):
-    parts, want = KNOWN[name, n]
-    w = f'work_K{n}_{name}'; os.makedirs(w, exist_ok=True); t0 = time.time()
+def case(subset, n):
+    name = SUBSETS[n][int(subset[6:]) - 1]; parts, want = KNOWN[name, n]
+    res = f'result/{subset}/classes.txt'; w = f'result/{subset}/parts'; os.makedirs(w, exist_ok=True); t0 = time.time()
     left = [j for j in range(parts) if not os.path.exists(f'{w}/{j}.done')]
-    print(f'K({n},{n}) {name}: {parts} part(s), {parts - len(left)} already finished, {THR} threads', flush=True)
+    print(f'K({n},{n}) {subset} ({name}): {parts} part(s), {parts - len(left)} already finished, {THR} threads', flush=True)
     jobs = []
     for j in left:
         out, log = f'{w}/{j}.txt', f'{w}/{j}.log'
@@ -72,17 +74,17 @@ def case(name, n):
     with open(f'{w}/all.txt', 'w') as f:
         for j in range(parts):
             f.write(open(f'{w}/{j}.txt').read())
-    got = merge(n, f'{w}/result.txt', [f'{w}/all.txt'])
+    got = merge(n, res, [f'{w}/all.txt'])
     ref = os.path.join(HERE, '..', 'classes', LISTS[n])
     size = merge(n, f'{w}/check.txt', [ref])
-    new = merge(n, f'{w}/check.txt', [ref, f'{w}/result.txt']) - size
+    new = merge(n, f'{w}/check.txt', [ref, res]) - size
     ok = got == want and new == 0
-    print(f'\nK({n},{n}) {name}: {got} classes (expected {want}), {new} not in {LISTS[n]}: ' + ('OK' if ok else 'DIFFERENT'))
+    print(f'\nK({n},{n}) {subset} ({name}): {got} classes (expected {want}), {new} not in {LISTS[n]}: ' + ('OK' if ok else 'DIFFERENT'))
     return 0 if ok else 1
 
 
 def estimate(n, minutes):
-    w = f'work_K{n}_estimate'; os.makedirs(w, exist_ok=True)
+    w = 'result/estimate'; os.makedirs(w, exist_ok=True)
     depth = {11: 12, 13: 20}[n]; sec = min(900, minutes * 60)
     have = [int(re.search(r's(\d+)\.txt', f).group(1)) for f in glob.glob(w + '/s*.txt') if 'weightedNodes' in open(f).read()]
     first = max(have, default=20000) + 1; k = THR * max(1, round(minutes * 60 / sec))

@@ -1,7 +1,7 @@
 @echo off
-REM K(11,11), symmetry of order 2 that keeps the sides: 2,543 classes. About 15 minutes with 8 threads.
+REM K(13,13), symmetry of order 13: 9 classes. About a minute, one thread.
 cd /d "%~dp0"
 where python >nul 2>&1 || (echo Python 3 is needed ^(no extra packages^) & goto end)
-python ..\run.py order2 11
+python ..\run.py subset5 13
 :end
 if not defined NOPAUSE pause
