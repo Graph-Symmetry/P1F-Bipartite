@@ -23,6 +23,8 @@ https://doi.org/10.5281/zenodo.25612835
   - `K11_11_P1F_aut_gt1.txt`: the 2,657 classes of K(11,11) with |Aut| > 1, used to test the programs. They are from our
     full enumeration of K(11,11), which has 687,121 classes, the number published by J. Allsop and I. M. Wanless
     (Australas. J. Combin. 95 (2026), 114-130).
+  - `K13_atomic_latin_squares.txt`: the 8 main classes of atomic Latin squares of order 13 that have a symmetry.
+- `atomic/` — the search that shows that these 8 are all; see `atomic/README.md`.
 - `METHOD.md` — the method, and the proof that the five searches together give every class with |Aut| > 2.
 - `src/` — `p1f_bip.cpp` (the search) and `cyclic_p1f.cpp` (order 13). C++17, MSVC. Build with `build.bat`.
 - `runs/` — one `.bat` file per search; see `runs/README.md`. The classes found by each search are in

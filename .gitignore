@@ -2,5 +2,10 @@
 *.obj
 *.out
 __pycache__/
+atomic/K*/*/parts/
+atomic/K*/*/compare.txt
+atomic/K11-11/
+atomic/rows*.txt
+atomic/rot*.txt
 runs/*/result/*/parts/
 runs/*/result/estimate/
