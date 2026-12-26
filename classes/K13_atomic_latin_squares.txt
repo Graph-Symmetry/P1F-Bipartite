@@ -69,7 +69,7 @@
 10 12 3 7 8 11 4 0 5 6 1 2 9
 11 3 4 8 1 12 0 5 6 7 2 9 10
 12 0 1 2 3 4 5 6 7 8 9 10 11
-#6 autotopisms = 3, all symmetries = 18 (no reference found) [class #201 in K13_13_P1F_aut_gt2.txt]
+#6 autotopisms = 3, all symmetries = 18 (semisymmetric; known to I. M. Wanless by 2002, unpublished) [class #201 in K13_13_P1F_aut_gt2.txt]
 0 12 11 10 9 8 7 6 5 4 3 2 1
 12 11 6 5 8 10 9 4 3 7 2 1 0
 11 10 8 9 3 6 1 7 2 5 4 0 12
@@ -83,7 +83,7 @@
 3 5 1 0 2 12 10 9 7 11 6 4 8
 2 1 0 12 10 11 6 8 4 3 9 5 7
 1 0 12 8 7 9 4 11 10 6 5 3 2
-#7 autotopisms = 3, all symmetries = 18 (no reference found) [class #202 in K13_13_P1F_aut_gt2.txt]
+#7 autotopisms = 3, all symmetries = 18 (semisymmetric; known to I. M. Wanless by 2002, unpublished) [class #202 in K13_13_P1F_aut_gt2.txt]
 0 12 11 10 9 8 7 6 5 4 3 2 1
 12 4 8 11 1 2 6 5 9 3 10 7 0
 11 5 9 8 7 4 3 10 1 2 12 0 6
