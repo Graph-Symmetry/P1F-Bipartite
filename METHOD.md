@@ -54,7 +54,10 @@ and all these changes. The smallest form of a square always passes this test, so
 
 ## The estimate for |Aut| = 2
 
-The full search for order 2 is far too long for n = 13, so the number is estimated by sampling. One sample takes a random
+This section is about all perfect 1-factorisations with |Aut| = 2. The atomic Latin squares are not estimated: those with a
+symmetry, also of order 2, were all found by a complete search, see `atomic/README.md`.
+
+The full search for all perfect 1-factorisations with a symmetry of order 2 is far too long for n = 13, so the number is estimated by sampling. One sample takes a random
 branch through row 1 and some more levels, multiplies the numbers of possible values on the way (the weight), and then
 searches everything below that point. The mean of weight × solutions is an unbiased estimate of the number L of all
 normal forms. A class with |Aut| = 2 has 2^m m! normal forms, m = (n - 1)/2.
