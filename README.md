@@ -16,7 +16,7 @@ symmetry keeps the two sides of the graph. 34 examples are included.
 an estimate; see `atomic/README.md`.
 
 The K(13,13) lists and 8 atomic Latin squares of order 13 are also on Zenodo:
-https://doi.org/10.5281/zenodo.25612835
+https://doi.org/10.5281/zenodo.25612834
 
 ## Contents
 
