@@ -1,0 +1,10 @@
+grp_prime/3_autotopism_fixed0.grp: options 1125, items 225, probes 263, nodes 1.52e+16 +- 1.5e+16, solutions seen 0, estimated 0.00e+00
+   depth 28: subtrees 159118663 nodes, 330877 nodes/s | squares saved: 0
+grp_prime/3_autotopism_fixed3.grp: options 1125, items 225, probes 42568, nodes 3.14e+15 +- 3.0e+14, solutions seen 0, estimated 0.00e+00
+   depth 28: subtrees 93234891 nodes, 327433 nodes/s | squares saved: 0
+grp_prime/3_rotation.grp: options 1135, items 225, probes 24845, nodes 2.42e+17 +- 5.9e+15, solutions seen 0, estimated 0.00e+00
+   depth 32: subtrees 109378389 nodes, 320907 nodes/s | squares saved: 0
+grp_prime/2_autotopism.grp: options 1667, items 339, probes 27533, nodes 5.24e+23 +- 5.6e+22, solutions seen 0, estimated 0.00e+00
+   depth 58: subtrees 866853 nodes, 266535 nodes/s | squares saved: 0
+grp_prime/2_exchange.grp: options 1590, items 345, probes 4360, nodes 8.09e+28 +- 1.6e+28, solutions seen 0, estimated 0.00e+00
+   depth 60: subtrees 112848357 nodes, 282334 nodes/s | squares saved: 0

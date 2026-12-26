@@ -28,6 +28,7 @@ https://doi.org/10.5281/zenodo.25612834
     (Australas. J. Combin. 95 (2026), 114-130).
   - `K13_atomic_latin_squares.txt`: the 8 main classes of atomic Latin squares of order 13 that have a symmetry.
 - `atomic/` — the search that shows that these 8 are all; see `atomic/README.md`.
+- `atomic15/` — there is no atomic Latin square of order 15 with 4 or more symmetries; see `atomic15/README.md`.
 - `METHOD.md` — the method, and the proof that the five searches together give every class with |Aut| > 2.
 - `src/` — `p1f_bip.cpp` (the search) and `cyclic_p1f.cpp` (order 13). C++17, MSVC. Build with `build.bat`.
 - `runs/` — one `.bat` file per search; see `runs/README.md`. The classes found by each search are in

@@ -9,3 +9,7 @@ atomic/rows*.txt
 atomic/rot*.txt
 runs/*/result/*/parts/
 runs/*/result/estimate/
+atomic15/res/
+atomic15/grp/
+atomic15/grp_prime/
+atomic15/test/

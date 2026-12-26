@@ -1,0 +1,4 @@
+grp_prime/3_autotopism_fixed6.grp part 0/1: options 1125, nodes 246487, solutions 0, 26.6 s
+grp_prime/3_autotopism_fixed9.grp part 0/1: options 1125, nodes 5240, solutions 0, 0.8 s
+grp_prime/3_autotopism_fixed12.grp part 0/1: options 1125, nodes 7, solutions 0, 0.0 s
+grp_prime/3_autotopism_fixed15.grp part 0/1: options 1125, nodes 6, solutions 0, 0.0 s
