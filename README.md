@@ -15,6 +15,9 @@ symmetry keeps the two sides of the graph. 34 examples are included.
 **Atomic Latin squares of order 13 with a symmetry (also of order 2):** exactly 8 main classes. This is a complete search, not
 an estimate; see `atomic/README.md`.
 
+**Latin squares of order 13 with exactly four row-Hamiltonian conjugates (ν = 4):** exactly 4 main classes have more than two
+symmetries; see `nu4/README.md`.
+
 The K(13,13) lists and 8 atomic Latin squares of order 13 are also on Zenodo:
 https://doi.org/10.5281/zenodo.25612834
 
@@ -27,8 +30,10 @@ https://doi.org/10.5281/zenodo.25612834
     full enumeration of K(11,11), which has 687,121 classes, the number published by J. Allsop and I. M. Wanless
     (Australas. J. Combin. 95 (2026), 114-130).
   - `K13_atomic_latin_squares.txt`: the 8 main classes of atomic Latin squares of order 13 that have a symmetry.
+  - `K13_nu4_latin_squares.txt`: the 4 main classes of Latin squares of order 13 with ν = 4 and more than two symmetries.
 - `atomic/` — the search that shows that these 8 are all; see `atomic/README.md`.
 - `atomic15/` — there is no atomic Latin square of order 15 with 4 or more symmetries; see `atomic15/README.md`.
+- `nu4/` — the search for the squares with ν = 4, and a table of the symmetries of all squares; see `nu4/README.md`.
 - `METHOD.md` — the method, and the proof that the five searches together give every class with |Aut| > 2.
 - `src/` — `p1f_bip.cpp` (the search) and `cyclic_p1f.cpp` (order 13). C++17, MSVC. Build with `build.bat`.
 - `runs/` — one `.bat` file per search; see `runs/README.md`. The classes found by each search are in
