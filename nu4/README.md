@@ -59,6 +59,10 @@ more than two symmetries, and the atomic square 8, which has two.
 | 6 | 78 | 156 | 1 |
 | 6 | 2028 | 12168 | 1 |
 
+The 25,677 main classes with more than two symmetries are 25,666 with ν = 2, 4 with ν = 4 and 7 with ν = 6. They give the
+25,681 perfect 1-factorisations with |Aut| > 2: 4 of the main classes (Q13.1 and the atomic squares 2, 4 and 5) generate two
+non-isomorphic 1-factorisations of the bipartite graph K(13,13), and the others generate one.
+
 ## The search
 
 Rows 0, 1 and 2 are the start; row 2 is the image of row 1 under the autotopism. Row 1 must be the smallest one over all rows and
